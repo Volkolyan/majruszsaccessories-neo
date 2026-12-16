@@ -11,3 +11,7 @@
 
 ## Where is Majrusz's Accessories officially available?
 - [Modrinth Coming Soon]
+
+## World Migration Note (1.20.1 to 1.21.1):
+
+Before updating to the new version, make sure to unequip all accessories from your Curios API slots and move them into your regular inventory, otherwise they will be lost.
