@@ -9,7 +9,7 @@
 ## Dependencies
 - [Majrusz Library](https://github.com/Volkolyan/majruszlibrary-neo)
 
-## Where is Majrusz's Accessories officially available?
+## Where is Majrusz's Accessories Neo officially available?
 - [Modrinth Coming Soon]
 
 ## World Migration Note (1.20.1 to 1.21.1):
