@@ -1,0 +1,9 @@
+{
+  "entities": [
+    "player"
+  ],
+  "slots": [
+    "legs/pocket_left",
+    "legs/pocket_right"
+  ]
+}
