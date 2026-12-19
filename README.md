@@ -11,6 +11,7 @@
 
 ## Where is Majrusz's Accessories Neo officially available?
 - [Modrinth Coming Soon]
+- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/majruszs-accessories-neo)
 
 ## World Migration Note (1.20.1 to 1.21.1):
 
