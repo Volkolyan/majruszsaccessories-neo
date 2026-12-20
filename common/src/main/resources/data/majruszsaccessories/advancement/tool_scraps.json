@@ -2,7 +2,7 @@
   "parent": "minecraft:story/mine_stone",
   "display": {
     "icon": {
-      "item": "majruszsaccessories:tool_scraps"
+      "id": "majruszsaccessories:tool_scraps"
     },
     "title": {
       "translate": "advancements.majruszsaccessories.tool_scraps.title"

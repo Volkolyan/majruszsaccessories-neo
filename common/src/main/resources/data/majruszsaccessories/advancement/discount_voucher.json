@@ -2,7 +2,7 @@
   "parent": "minecraft:adventure/trade",
   "display": {
     "icon": {
-      "item": "majruszsaccessories:discount_voucher"
+      "id": "majruszsaccessories:discount_voucher"
     },
     "title": {
       "translate": "advancements.majruszsaccessories.discount_voucher.title"

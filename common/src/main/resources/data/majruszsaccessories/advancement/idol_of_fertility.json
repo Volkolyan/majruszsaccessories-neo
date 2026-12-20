@@ -2,7 +2,7 @@
   "parent": "minecraft:husbandry/breed_an_animal",
   "display": {
     "icon": {
-      "item": "majruszsaccessories:idol_of_fertility"
+      "id": "majruszsaccessories:idol_of_fertility"
     },
     "title": {
       "translate": "advancements.majruszsaccessories.idol_of_fertility.title"

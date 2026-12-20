@@ -2,7 +2,7 @@
   "parent": "minecraft:adventure/root",
   "display": {
     "icon": {
-      "item": "majruszsaccessories:adventurer_kit"
+      "id": "majruszsaccessories:adventurer_kit"
     },
     "title": {
       "translate": "advancements.majruszsaccessories.adventurer_kit.title"

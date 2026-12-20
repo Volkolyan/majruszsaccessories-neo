@@ -2,7 +2,7 @@
   "parent": "minecraft:husbandry/fishy_business",
   "display": {
     "icon": {
-      "item": "majruszsaccessories:unbreakable_fishing_line"
+      "id": "majruszsaccessories:unbreakable_fishing_line"
     },
     "title": {
       "translate": "advancements.majruszsaccessories.unbreakable_fishing_line.title"

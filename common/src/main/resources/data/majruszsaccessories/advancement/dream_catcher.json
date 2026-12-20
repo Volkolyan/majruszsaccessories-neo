@@ -2,7 +2,7 @@
   "parent": "minecraft:adventure/sleep_in_bed",
   "display": {
     "icon": {
-      "item": "majruszsaccessories:dream_catcher"
+      "id": "majruszsaccessories:dream_catcher"
     },
     "title": {
       "translate": "advancements.majruszsaccessories.dream_catcher.title"

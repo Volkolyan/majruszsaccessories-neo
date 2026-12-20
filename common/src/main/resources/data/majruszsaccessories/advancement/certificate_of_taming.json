@@ -2,7 +2,7 @@
   "parent": "minecraft:husbandry/tame_an_animal",
   "display": {
     "icon": {
-      "item": "majruszsaccessories:certificate_of_taming"
+      "id": "majruszsaccessories:certificate_of_taming"
     },
     "title": {
       "translate": "advancements.majruszsaccessories.certificate_of_taming.title"

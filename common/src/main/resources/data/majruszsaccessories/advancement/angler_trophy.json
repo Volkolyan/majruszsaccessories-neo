@@ -2,7 +2,7 @@
   "parent": "minecraft:husbandry/fishy_business",
   "display": {
     "icon": {
-      "item": "majruszsaccessories:angler_trophy"
+      "id": "majruszsaccessories:angler_trophy"
     },
     "title": {
       "translate": "advancements.majruszsaccessories.angler_trophy.title"

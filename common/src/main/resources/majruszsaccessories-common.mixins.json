@@ -3,6 +3,7 @@
   "package": "com.majruszsaccessories.mixin",
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
+  "refmap": "majruszsaccessories.refmap.json",
   "client": [],
   "mixins": [
     "MixinItemStack",

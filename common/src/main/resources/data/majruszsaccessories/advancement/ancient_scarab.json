@@ -2,7 +2,7 @@
   "parent": "minecraft:adventure/salvage_sherd",
   "display": {
     "icon": {
-      "item": "majruszsaccessories:ancient_scarab"
+      "id": "majruszsaccessories:ancient_scarab"
     },
     "title": {
       "translate": "advancements.majruszsaccessories.ancient_scarab.title"

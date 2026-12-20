@@ -2,7 +2,7 @@
   "parent": "minecraft:story/mine_stone",
   "display": {
     "icon": {
-      "item": "majruszsaccessories:lucky_rock"
+      "id": "majruszsaccessories:lucky_rock"
     },
     "title": {
       "translate": "advancements.majruszsaccessories.lucky_rock.title"

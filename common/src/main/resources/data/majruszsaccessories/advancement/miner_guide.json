@@ -2,7 +2,7 @@
   "parent": "minecraft:story/mine_stone",
   "display": {
     "icon": {
-      "item": "majruszsaccessories:miner_guide"
+      "id": "majruszsaccessories:miner_guide"
     },
     "title": {
       "translate": "advancements.majruszsaccessories.miner_guide.title"

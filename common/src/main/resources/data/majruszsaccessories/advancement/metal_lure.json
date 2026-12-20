@@ -2,7 +2,7 @@
   "parent": "minecraft:husbandry/fishy_business",
   "display": {
     "icon": {
-      "item": "majruszsaccessories:metal_lure"
+      "id": "majruszsaccessories:metal_lure"
     },
     "title": {
       "translate": "advancements.majruszsaccessories.metal_lure.title"

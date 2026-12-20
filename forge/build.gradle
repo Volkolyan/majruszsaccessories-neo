@@ -4,8 +4,6 @@ plugins {
     id 'idea'
     id 'maven-publish'
     id 'net.minecraftforge.gradle' version '[6.0,6.2)'
-    id 'net.darkhax.curseforgegradle'
-    id 'com.modrinth.minotaur'
     id 'org.spongepowered.mixin'
 }
 
@@ -105,7 +103,7 @@ minecraft {
 }
 
 java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(17))
+    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
 }
 
 dependencies {
@@ -151,40 +149,6 @@ processResources {
     outputs.upToDateWhen {
         false
     }
-}
-
-modrinth {
-    token.set(System.getenv('MODRINTH_TOKEN'))
-    projectId.set(modrinth_project_id)
-    changelog.set(changelogText)
-    versionNumber.set(mod_version)
-    versionName.set("${mod_display_name} ${mod_version}")
-    versionType.set('release')
-    uploadFile.set(file("build/libs/${mod_archives_name}-forge-${minecraft_version}-${mod_version}.jar"))
-    gameVersions.set([minecraft_version])
-    loaders.set(['forge'])
-    dependencies {
-        required.project('majrusz-library')
-        optional.project('curios')
-    }
-}
-
-task curseforge(type: net.darkhax.curseforgegradle.TaskPublishCurseForge) {
-    dependsOn 'build'
-    group = 'publishing'
-    apiToken = System.getenv('CURSEFORGE_TOKEN')
-
-    def file = upload(curseforge_project_id, file("build/libs/${mod_archives_name}-forge-${minecraft_version}-${mod_version}.jar"))
-    file.displayName = "${mod_display_name} ${mod_version} (Forge)"
-    file.changelog = changelogText
-    file.changelogType = 'markdown'
-    file.addModLoader('Forge')
-    file.addGameVersion(minecraft_version)
-    file.addGameVersion('Client', 'Server')
-    file.addJavaVersion('Java 17')
-    file.releaseType = 'release'
-    file.addRequirement('majrusz-library')
-    file.addOptional('curios')
 }
 
 tasks.register('publishMods') {

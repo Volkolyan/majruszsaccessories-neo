@@ -2,7 +2,7 @@
   "parent": "majruszsaccessories:booster_dropped",
   "display": {
     "icon": {
-      "item": "majruszsaccessories:dice"
+      "id": "majruszsaccessories:dice"
     },
     "title": {
       "translate": "advancements.majruszsaccessories.booster_used.title"

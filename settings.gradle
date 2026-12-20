@@ -3,19 +3,24 @@ pluginManagement {
         gradlePluginPortal()
         maven {
             name = 'NeoForge'
-            url = 'https://neoforged.net'
+            url = 'https://maven.neoforged.net/'
         }
         maven {
             name = 'MixinSponge'
             url = 'https://repo.spongepowered.org/maven'
         }
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
     }
 }
 
 plugins {
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.5.0'
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
 }
 
 rootProject.name = 'majruszsaccessories'
 include 'common'
 include 'neoforge'
+include 'fabric'

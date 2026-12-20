@@ -2,7 +2,7 @@
   "parent": "minecraft:adventure/root",
   "display": {
     "icon": {
-      "item": "majruszsaccessories:dice"
+      "id": "majruszsaccessories:dice"
     },
     "title": {
       "translate": "advancements.majruszsaccessories.booster_dropped.title"

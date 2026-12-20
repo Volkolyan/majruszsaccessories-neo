@@ -2,21 +2,20 @@ plugins {
     id 'fabric-loom'
     id 'java'
     id 'maven-publish'
-    id 'net.darkhax.curseforgegradle'
-    id 'com.modrinth.minotaur'
 }
 
-sourceCompatibility = targetCompatibility = JavaVersion.VERSION_17
+sourceCompatibility = targetCompatibility = JavaVersion.VERSION_21
 
 base {
     archivesName = "${mod_archives_name}-fabric-${minecraft_version}-${mod_version}"
 }
 
 repositories {
+    mavenLocal()
     mavenCentral()
     maven {
         name = 'CurseForge'
-        url 'https://www.cursemaven.com'
+        url = 'https://www.cursemaven.com'
     }
     maven {
         name = 'Modrinth'
@@ -33,53 +32,30 @@ repositories {
     flatDir { dirs 'libs' }
 }
 
-def commonSrcDir = "${project.buildDir}/classes/generated/main"
-def changelogText = rootProject.file('changelog.md').text
+def commonSrcDir = layout.buildDirectory.dir('classes/generated/main')
 
-project.delete(fileTree(dir: commonSrcDir))
+def replaceFabricAnnotations = tasks.register('replaceFabricAnnotations', Copy) {
+    from project(':common').file('src/main/java')
+    into commonSrcDir
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
 
-project(':common') {
-    task replaceFabricAnnotations(type: Copy) {
-        from 'src/main/java'
-        into commonSrcDir
-        duplicatesStrategy = DuplicatesStrategy.INCLUDE
-
-        filter {
-            String line ->  line.replaceAll('@OnlyIn', '@Environment')
-                    .replaceAll('Dist.CLIENT', 'EnvType.CLIENT')
-                    .replaceAll('com.majruszlibrary.annotation.Dist', 'net.fabricmc.api.EnvType')
-                    .replaceAll('com.majruszlibrary.annotation.OnlyIn', 'net.fabricmc.api.Environment')
-        }
+    filter { String line ->
+        line.replaceAll('@OnlyIn', '@Environment')
+                .replaceAll('Dist.CLIENT', 'EnvType.CLIENT')
+                .replaceAll('com.majruszlibrary.annotation.Dist', 'net.fabricmc.api.EnvType')
+                .replaceAll('com.majruszlibrary.annotation.OnlyIn', 'net.fabricmc.api.Environment')
     }
-
-    tasks.withType(JavaCompile) {
-        dependsOn replaceFabricAnnotations
-    }
-}
-
-task copyMods {
-    ['client', 'server'].forEach( destination -> {
-        delete "runs/${destination}/libs/"
-        copy {
-            from 'libs'
-            into "runs/${destination}/libs"
-        }
-    } )
-}
-
-tasks.withType(JavaCompile) {
-    dependsOn copyMods
 }
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
     mappings loom.officialMojangMappings()
-    modImplementation "com.majruszlibrary:majrusz-library-fabric:${majruszlibrary_version}"
+    modImplementation "majruszlibrary:majrusz-library-fabric:${majruszlibrary_version}"
     modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
     modImplementation "dev.emi:trinkets:${fabric_trinkets_version}"
-    modApi "dev.onyxstudios.cardinal-components-api:cardinal-components-base:${fabric_cca_version}"
-    modApi "dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${fabric_cca_version}"
+    modApi "org.ladysnake.cardinal-components-api:cardinal-components-base:${fabric_cca_version}"
+    modApi "org.ladysnake.cardinal-components-api:cardinal-components-entity:${fabric_cca_version}"
 
     compileOnly project(':common')
 }
@@ -97,6 +73,11 @@ jar {
         ])
     }
 }
+remapJar {
+    inputFile.set(tasks.jar.archiveFile)
+    dependsOn tasks.jar
+}
+
 
 loom {
     mixin {
@@ -117,71 +98,33 @@ loom {
             runDir('runs/server')
         }
     }
-    //accessWidenerPath = file("src/main/resources/${mod_id}.accesswidener")
 }
 
-tasks.withType(JavaCompile).configureEach {
-    options.setEncoding('UTF-8')
-    options.release.set(17)
+tasks.named('compileJava', JavaCompile) {
+    dependsOn replaceFabricAnnotations
+    options.encoding = 'UTF-8'
+    options.release.set(21)
     source(commonSrcDir)
 }
 
+if (tasks.findByName('sourcesJar')) {
+    tasks.named('sourcesJar') {
+        dependsOn replaceFabricAnnotations
+        source(commonSrcDir)
+    }
+}
+
 java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(17))
+    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
 }
 
 processResources {
     from project(':common').sourceSets.main.resources
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     filesMatching('fabric.mod.json') {
         expand project.properties
     }
     outputs.upToDateWhen {
         false
-    }
-}
-
-modrinth {
-    token.set(System.getenv('MODRINTH_TOKEN'))
-    projectId.set(modrinth_project_id)
-    changelog.set(changelogText)
-    versionNumber.set(mod_version)
-    versionName.set("${mod_display_name} ${mod_version}")
-    versionType.set('release')
-    uploadFile.set(file("build/libs/${mod_archives_name}-fabric-${minecraft_version}-${mod_version}.jar"))
-    gameVersions.set([minecraft_version])
-    loaders.set(['fabric', 'quilt'])
-    dependencies {
-        required.project('fabric-api')
-        required.project('majrusz-library')
-        optional.project('trinkets')
-    }
-}
-
-task curseforge(type: net.darkhax.curseforgegradle.TaskPublishCurseForge) {
-    dependsOn 'build'
-    group = 'publishing'
-    apiToken = System.getenv('CURSEFORGE_TOKEN')
-
-    def file = upload(curseforge_project_id, file("build/libs/${mod_archives_name}-fabric-${minecraft_version}-${mod_version}.jar"))
-    file.displayName = "${mod_display_name} ${mod_version} (Fabric)"
-    file.changelog = changelogText
-    file.changelogType = 'markdown'
-    file.addModLoader('Fabric', 'Quilt')
-    file.addGameVersion(minecraft_version)
-    file.addGameVersion('Client', 'Server')
-    file.addJavaVersion('Java 17')
-    file.releaseType = 'release'
-    file.addRequirement('fabric-api')
-    file.addRequirement('majrusz-library')
-    file.addOptional('trinkets')
-}
-
-tasks.register('publishMods') {
-    group = 'publishing'
-    if( !mod_version.contains('unfinished') ) {
-        dependsOn tasks.named('modrinth')
-        dependsOn tasks.named('curseforge')
-    } else {
-        logger.error('Tried to publish unfinished mod')
     }
 }

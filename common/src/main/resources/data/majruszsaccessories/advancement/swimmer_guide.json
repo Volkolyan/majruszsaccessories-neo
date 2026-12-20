@@ -2,7 +2,7 @@
   "parent": "minecraft:adventure/root",
   "display": {
     "icon": {
-      "item": "majruszsaccessories:swimmer_guide"
+      "id": "majruszsaccessories:swimmer_guide"
     },
     "title": {
       "translate": "advancements.majruszsaccessories.swimmer_guide.title"
